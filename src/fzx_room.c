@@ -37,6 +37,8 @@ void fzx_room_draw(const FZX_Room *r) {
     FZX_Vec3 p;
     const FZX_Cell *c;
 
+    if (r->width == 0 || r->height == 0) return;
+
     for (d = 0; d < r->width + r->height - 1; ++d) {
         for (y = 0; y < r->height; ++y) {
             for (x = 0; x < r->width; ++x) {
@@ -48,7 +50,7 @@ void fzx_room_draw(const FZX_Room *r) {
                 p.x = x;
                 p.y = y;
                 p.z = 0;
-                fzx_draw_block(p, c->height);
+                fzx_draw_block_color(p, c->height, c->ink, c->paper);
             }
         }
     }
